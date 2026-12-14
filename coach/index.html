@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0c0d0f">
+  <title>RepLens · AI 健身动作教练</title>
+  <link rel="icon" href="./assets/logo.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5z"/><path d="m8.5 11.5 2.5 2.6 4.7-5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M9 9.1a3.1 3.1 0 1 1 4.6 2.8q-1.6.8-1.6 2.1m0 3h.01"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l13 8q1 1 0 2L8 21q-2 1-2-1z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="4"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M8 4v5H3m13-5v5h5M8 20v-5H3m13 5v-5h5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-count" viewBox="0 0 24 24"><path d="M3 10V8a3 3 0 0 1 3-3h14m-4-3 4 3-4 3m5 6v2a3 3 0 0 1-3 3H4m4 3-4-3 4-3"/></symbol>
+    <symbol id="i-score" viewBox="0 0 24 24"><path d="M3.6 18a10 10 0 1 1 16.8 0zM12 14l5-6M6 11l1 .5m4.5-5v1"/><circle cx="12" cy="14" r="1"/></symbol>
+    <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.3"/><path d="M9 2h6m-3 0v3m6 2 2-2m-8 5v4l2 1.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 4q1.2 8 8 9-7 1.4-8 9-1.4-7.6-8-9 6.8-1 8-9ZM19 2v6m-3-3h6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-4v12l-7-4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="squat" viewBox="0 0 56 48">
+      <circle cx="33" cy="7" r="3.9"/><path d="m28 14-10 13 15 4-4 11h7m-18-15-4 5 8 9h4M27 15l6 8 4-10m-24 0h30M13 9v8m4-10v12m26-10v8M39 7v12"/>
+    </symbol>
+    <symbol id="bench" viewBox="0 0 56 48">
+      <circle cx="13" cy="24" r="3.8"/><path d="M6 32h29m-25 0v9m20-9v9M20 25h14l8-4 5 17h5M22 25l6-9-3-8M11 8h29M11 5v6m4-8v10m25-8v6m-4-8v10"/>
+    </symbol>
+    <symbol id="raise" viewBox="0 0 56 48">
+      <circle cx="28" cy="7.5" r="4"/><path d="M5 17h10l6-2h14l6 2h10M21 15l2 14-2 13m14-27-2 14 2 13M23 29h10M3 14v6m4-7v8m42-8v8m4-7v6"/>
+    </symbol>
+    <symbol id="row" viewBox="0 0 56 48">
+      <circle cx="17" cy="8" r="3.8"/><path d="m16 16 3 15 11-4 11 12m-25-23-5 8 16-2m0-3v6m0-3h20M9 35h16m-8 0v6m-5 0h10m16 1 7-10m3-20v29m-3-29h6"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="wrap topbar">
+      <div class="brand"><img src="./assets/logo.svg" alt="">RepLens</div>
+      <h1>AI 健身动作教练</h1>
+      <span class="privacy"><svg><use href="#i-shield"/></svg>影片仅在本机处理</span>
+      <button id="help" aria-label="使用指南" aria-haspopup="dialog"><svg><use href="#i-help"/></svg><span>使用指南</span></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="workspace" aria-label="影片分析">
+      <div id="player" class="demo">
+        <video id="video" playsinline muted preload="auto" aria-label="训练影片"></video>
+        <canvas id="preview" hidden></canvas>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+        <div class="hud">
+          <span id="source" class="glass">示例影片</span>
+          <button class="glass" id="skeleton" role="switch" aria-checked="true">显示骨架<i></i></button>
+        </div>
+        <div id="controls">
+          <input type="range" min="0" max="1" step="0.001" value="0" id="seek" aria-label="影片进度">
+          <div class="playbar">
+            <button id="play" aria-label="播放"><svg><use href="#i-play"/></svg></button>
+            <span id="elapsed">00:00</span><span class="slash">/</span><span id="duration">00:00</span>
+            <button id="speed" aria-label="切换播放速度">1×</button>
+            <button id="expand" aria-label="放大画面"><svg><use href="#i-expand"/></svg></button>
+          </div>
+        </div>
+        <div id="processing" hidden>
+          <div><span id="progressText" role="status"></span><button id="cancel">取消</button></div>
+          <progress id="progress" max="1"></progress>
+        </div>
+      </div>
+      <div class="card settings">
+        <h2>选择训练动作</h2>
+        <div id="choices" role="group" aria-label="选择训练动作">
+          <button data-type="squat" aria-pressed="false"><svg><use href="#squat"/></svg>深蹲</button>
+          <button data-type="bench" aria-pressed="false"><svg><use href="#bench"/></svg>卧推</button>
+          <button data-type="raise" aria-pressed="true"><svg><use href="#raise"/></svg>侧平举</button>
+          <button data-type="row" aria-pressed="false"><svg><use href="#row"/></svg>坐姿划船</button>
+        </div>
+        <p class="hint"><svg><use href="#i-camera"/></svg><span id="view"></span></p>
+        <input type="file" accept="video/mp4,video/quicktime,.mp4,.mov" id="file" hidden>
+        <button class="primary" id="pick"><svg><use href="#i-upload"/></svg><span>从相册选择影片</span></button>
+        <div class="format"><span id="formats">支持 MP4、MOV 格式</span><button id="demo" hidden>返回示例</button></div>
+      </div>
+    </section>
+    <div id="notice" role="alert" hidden><span></span><button id="retry" hidden>重试</button></div>
+    <section class="card overview" aria-label="本组数据">
+      <div class="metric">
+        <h3><svg><use href="#i-count"/></svg>完成次数</h3>
+        <div><strong id="count">—</strong> 次</div>
+      </div>
+      <div class="metric">
+        <h3><svg><use href="#i-score"/></svg>平均得分</h3>
+        <div><strong id="average">—</strong> 分</div>
+      </div>
+      <div class="metric">
+        <h3><svg><use href="#i-time"/></svg>平均用时</h3>
+        <div><strong id="time">—</strong> 秒</div>
+      </div>
+      <div class="advice">
+        <h3><svg><use href="#i-spark"/></svg>AI 教练提醒</h3>
+        <p id="tip" aria-live="polite">正在准备示例影片…</p>
+      </div>
+    </section>
+
+    <section class="card details">
+      <div class="section-head">
+        <h2>逐次数据</h2><span id="badge">示例</span>
+        <button id="save" disabled><svg><use href="#i-save"/></svg>导出 CSV</button>
+      </div>
+      <div class="scroll">
+        <table aria-label="每一下的关节角度、用时和得分">
+          <thead><tr>
+            <th>次数</th><th>开始时间</th><th>最小角度</th><th>最大角度</th>
+            <th id="down">下放</th><th id="up">上举</th><th>得分</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="footnote">点击任意一行回看动作。得分表示与第 1 下的相似程度。</p>
+    </section>
+    <noscript>请启用 JavaScript 后重新打开此页面。</noscript>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="section-head"><h2 id="guide-title">使用指南</h2><button id="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+    <h3>1　选择动作与影片</h3>
+    <p>先选择动作，再从相册选取一段 MP4 或 MOV。也可以直接播放示例，切换动作查看不同示范。</p>
+    <h3>2　让关节清晰入镜</h3>
+    <p>固定机位，画面里只留一人。从起始姿势开始，做完整组后回到起始姿势。深蹲和划船建议侧拍，卧推从斜侧方拍，侧平举从正面拍。</p>
+    <h3>3　等待分析，逐次回看</h3>
+    <p>首次分析需要联网加载模型，请保持页面打开。影片在本机逐帧处理，切换动作可以用已识别的骨架重新计次。点击数据行即可回放单次动作。</p>
+    <h3>如何理解得分</h3>
+    <p>第 1 下为 100 分。后续按关节角度和两个阶段的用时与第 1 下比较。分数只反映一致性，无法判断动作安全性。遮挡、拍摄角度和宽松衣物都会影响识别。</p>
+    <p class="credit">示例影片来自 <a href="https://wger.de/" target="_blank" rel="noopener noreferrer">wger</a> 的 Goulart，已剪辑、静音和转码，采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> 许可。</p>
+  </dialog>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
