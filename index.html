@@ -2,72 +2,124 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>我的第一个 app</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      background: #fff9ed;
-      color: #172f40;
-      font-family: system-ui, sans-serif;
-      text-align: center;
-    }
-    main { width: min(84vw, 340px); padding: 24px 0; }
-    h1 { margin: 0; font-size: 26px; }
-    output {
-      display: block;
-      margin: 24px 0 36px;
-      font: bold clamp(72px, 25vw, 112px)/1.1 system-ui;
-      overflow-wrap: anywhere;
-    }
-    button {
-      width: 100%;
-      padding: 18px;
-      border: 2px solid currentColor;
-      border-radius: 24px;
-      background: #ffbf46;
-      color: inherit;
-      box-shadow: 0 6px currentColor;
-      font: bold 32px system-ui;
-      touch-action: manipulation;
-      cursor: pointer;
-    }
-    button:active { transform: translateY(5px); box-shadow: 0 1px currentColor; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff9f1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="猫咪情绪检测">
+  <meta name="description" content="观察猫咪的耳朵、眼睛、尾巴、身体和声音，了解它此刻的心情。">
+  <title>猫咪情绪检测</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="moods.js"></script>
+  <script defer src="cats.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-  <main>
-    <h1>我的第一个 app</h1>
-    <output aria-label="当前计数">0</output>
-    <button type="button" aria-label="加一">+1</button>
-    <p hidden role="status">浏览器无法保存计数，刷新后可能丢失。</p>
-  </main>
-  <script>
-    const key = 'firstapp.count';
-    const display = document.querySelector('output');
-    const warning = document.querySelector('p');
-    let count = 0;
-    try {
-      const saved = Number(localStorage.getItem(key));
-      if (Number.isSafeInteger(saved) && saved >= 0) count = saved;
-    } catch {
-      warning.hidden = false;
-    }
-    display.value = count;
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="clock" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M5 6h2l1.6-2.5h6.8L17 6h2a3 3 0 0 1 3 3v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18V9a3 3 0 0 1 3-3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="album" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-4 3 3 5-6 5 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13m-9 4v7m4-7v7"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C8 18 2 14 2 8.8A5.6 5.6 0 0 1 12 5a5.6 5.6 0 0 1 10 3.8C22 14 16 18 12 21Z"/></symbol>
+    <symbol id="paw" viewBox="0 0 40 38" stroke="none" fill="currentColor">
+      <ellipse cx="6" cy="15" rx="4.4" ry="6.3" transform="rotate(-28 6 15)"/>
+      <ellipse cx="15" cy="7" rx="4.6" ry="6.6" transform="rotate(-10 15 7)"/>
+      <ellipse cx="26" cy="7" rx="4.6" ry="6.6" transform="rotate(12 26 7)"/>
+      <ellipse cx="34" cy="15" rx="4.4" ry="6.3" transform="rotate(27 34 15)"/>
+      <path d="M7 30C7 25 13 23 14 20Q20 11 26 20C28 24 35 26 33 32C31 39 24 34 20 34S6 39 7 30"/>
+    </symbol>
+    <symbol id="step0" viewBox="0 0 32 32"><path d="M4 23Q2 14 5 5Q9 5 14 12H18Q23 5 27 5Q30 14 28 23Q25 28 16 28T4 23Z"/><path d="M8 14v-3l2 2m14 1v-3l-2 2M10 19v1m12-1v1m-8 2q2 2 4 0"/></symbol>
+    <symbol id="step1" viewBox="0 0 32 32"><path d="M2 16Q16-4 30 16Q16 36 2 16Z"/><circle cx="16" cy="16" r="5.4"/></symbol>
+    <symbol id="step2" viewBox="0 0 32 32"><path d="M4 22C17 24 10 7 19 4C27 1 32 10 26 14Q22 16 20 12C21 25 14 31 4 28M13 14L20 16M11 20L17 24M18 5L20 12"/></symbol>
+    <symbol id="step3" viewBox="0 0 32 32"><path d="M6 13C5 10 5 6 6 3L11 6Q14 5 17 6L22 3Q24 13 19 15Q24 21 22 28H5Q4 21 9 15ZM9 15Q14 17 19 15M11 10v1m6-1v1M11 28v-5m6 5v-5m5 5q8 0 6-8-1-4 1-6"/></symbol>
+    <symbol id="step4" viewBox="0 0 32 32"><path d="M3 12H8L15 6V26L8 20H3ZM20 11Q25 16 20 21M24 7Q33 16 24 25"/></symbol>
+  </svg>
+  <div class="decor" aria-hidden="true">
+    <svg><use href="#paw"/></svg><svg><use href="#paw"/></svg>
+    <svg><use href="#paw"/></svg><svg><use href="#paw"/></svg>
+  </div>
+  <div class="shell">
+    <header>
+      <h1><img src="assets/mark.svg" alt="" width="52" height="46">猫咪情绪检测</h1>
+      <button id="history-toggle" class="pill"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><span>历史记录</span></button>
+    </header>
 
-    document.querySelector('button').addEventListener('click', () => {
-      count++;
-      display.value = count;
-      try {
-        localStorage.setItem(key, String(count));
-      } catch {
-        warning.hidden = false;
-      }
-    });
-  </script>
+    <main>
+      <section id="photo" aria-label="猫咪照片">
+        <div class="photo-copy">
+          <h2>猫咪今天心情如何？</h2>
+          <p class="invite">添加一张猫咪照片<span>（可跳过）</span></p>
+          <p class="privacy">照片仅用于本机记录</p>
+          <div class="photo-actions">
+            <button id="take" class="pill primary"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>拍照</button>
+            <button id="choose" class="pill"><svg class="icon" aria-hidden="true"><use href="#album"/></svg>从相册选择</button>
+          </div>
+          <input hidden id="camera-input" type="file" accept="image/*" capture="environment">
+          <input hidden id="album-input" type="file" accept="image/*">
+        </div>
+        <img class="welcome" src="assets/welcome.svg" alt="">
+        <div hidden id="preview">
+          <img id="snapshot" alt="本次选择的猫咪照片">
+          <button class="round" aria-label="移除照片" id="remove-photo"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+        </div>
+      </section>
+      <p id="photo-info" class="notice" role="status"></p>
+
+      <section id="quiz" class="panel" aria-label="观察猫咪">
+        <nav id="steps" aria-label="观察步骤"></nav>
+        <h2 id="prompt" tabindex="-1"></h2>
+        <div id="options" role="group" aria-labelledby="prompt"></div>
+        <p id="hint" class="notice" role="status"></p>
+        <div class="controls">
+          <button id="prev" class="pill" hidden><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg>上一步</button>
+          <button id="next" class="pill primary"><span>下一步</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+
+      <section class="panel" id="result" hidden>
+        <div id="result-emoji" aria-hidden="true"></div>
+        <h2 id="mood" tabindex="-1"></h2>
+        <p id="details"></p>
+        <div class="report">
+          <h3><svg class="icon" aria-hidden="true"><use href="#paw"/></svg>为什么这样判断</h3>
+          <p id="reason"></p>
+          <h3><svg class="icon" aria-hidden="true"><use href="#heart"/></svg>可以怎么做</h3>
+          <p id="advice"></p>
+        </div>
+        <p id="save-info" class="notice" role="status"></p>
+        <div class="controls">
+          <button class="pill" id="revise">修改选择</button>
+          <button class="pill primary" id="restart">再测一次</button>
+        </div>
+      </section>
+
+      <section class="panel" id="history" hidden>
+        <h2 id="history-title" tabindex="-1">历史记录</h2>
+        <p id="storage-info" class="notice" role="status"></p>
+        <div id="empty" hidden>
+          <img src="assets/mark.svg" alt="" width="96" height="80">
+          <h3>还没有检测记录</h3>
+          <p>完成分析后，结果会自动保存在本机。</p>
+          <button id="resume" class="pill primary">返回检测</button>
+        </div>
+        <ul id="entries"></ul>
+      </section>
+      <noscript>请在浏览器中启用 JavaScript 后使用猫咪情绪检测。</noscript>
+    </main>
+    <footer><svg class="icon" aria-hidden="true"><use href="#heart"/></svg>结果仅供参考，猫咪持续异常请咨询兽医</footer>
+  </div>
+  <dialog id="confirm" aria-labelledby="delete-title">
+    <h2 id="delete-title">删除这条记录？</h2>
+    <p>删除后将无法恢复。</p>
+    <form method="dialog" class="controls">
+      <button value="cancel" autofocus class="pill">取消</button>
+      <button value="delete" class="pill primary">删除</button>
+    </form>
+  </dialog>
 </body>
 </html>
