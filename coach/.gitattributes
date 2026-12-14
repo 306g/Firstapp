@@ -1,0 +1,4 @@
+vendor/** linguist-vendored
+vendor/*.mjs -diff
+vendor/wasm/*.js -diff
+assets/*.json linguist-generated -diff

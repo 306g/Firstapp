@@ -1,3 +1,17 @@
+# AI 健身动作教练
+
+[RepLens](./coach/README.md) 在 iPad Safari 本机逐帧分析 MP4 或 MOV 影片，为深蹲、卧推、侧平举、坐姿划船计次，显示关节角度、两阶段用时、相对评分和教练提醒。
+
+## 通过 GitHub Pages 上线
+
+1. 合并 PR 到 `main` 后，在仓库的 **Settings → Pages** 中选择 **Deploy from a branch**。
+2. 将发布来源设为 **main** 和 **/ (root)**，点击 **Save**。若已有相同设置，等待自动部署即可。
+3. 在 **Actions** 确认 Pages 部署成功后，用 iPad Safari 打开 <https://306g.github.io/Firstapp/coach/>。根目录保留原来的猫咪应用。
+
+详见[使用方法、拍摄建议、评分规则与本地测试](./coach/README.md)。
+
+---
+
 # 猫咪情绪检测
 
 观察猫咪的耳朵、眼睛、尾巴、身体和声音，了解它此刻可能的心情。应用使用原生 HTML、CSS 和 JavaScript，入口为 `index.html`。无需注册、构建或安装运行依赖。
