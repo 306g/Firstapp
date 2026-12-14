@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的第一个 app</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: #fff9ed;
+      color: #172f40;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+    main { width: min(84vw, 340px); padding: 24px 0; }
+    h1 { margin: 0; font-size: 26px; }
+    output {
+      display: block;
+      margin: 24px 0 36px;
+      font: bold clamp(72px, 25vw, 112px)/1.1 system-ui;
+      overflow-wrap: anywhere;
+    }
+    button {
+      width: 100%;
+      padding: 18px;
+      border: 2px solid currentColor;
+      border-radius: 24px;
+      background: #ffbf46;
+      color: inherit;
+      box-shadow: 0 6px currentColor;
+      font: bold 32px system-ui;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    button:active { transform: translateY(5px); box-shadow: 0 1px currentColor; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>我的第一个 app</h1>
+    <output aria-label="当前计数">0</output>
+    <button type="button" aria-label="加一">+1</button>
+    <p hidden role="status">浏览器无法保存计数，刷新后可能丢失。</p>
+  </main>
+  <script>
+    const key = 'firstapp.count';
+    const display = document.querySelector('output');
+    const warning = document.querySelector('p');
+    let count = 0;
+    try {
+      const saved = Number(localStorage.getItem(key));
+      if (Number.isSafeInteger(saved) && saved >= 0) count = saved;
+    } catch {
+      warning.hidden = false;
+    }
+    display.value = count;
+
+    document.querySelector('button').addEventListener('click', () => {
+      count++;
+      display.value = count;
+      try {
+        localStorage.setItem(key, String(count));
+      } catch {
+        warning.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>
